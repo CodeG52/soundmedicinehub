@@ -356,7 +356,7 @@
           <div class="wrap nav-in">
             <a class="brand" href="#top"><span class="brand-name">Helen Sheppard</span><span class="brand-sub">SOUND MEDICINE</span></a>
             <nav class="links"><a href="#sessions">Sessions</a><a href="#how">How it works</a><a href="#about">About Helen</a><a href="#faq">Questions</a></nav>
-            <a class="btn sm" href="#book">Book your free consultation</a>
+            <a class="btn sm" href="#book">Request your free consultation</a>
           </div>
         </header>
 
@@ -369,7 +369,7 @@
               <h1 class="d1" style="margin-top:22px"><span class="w w1">Deep </span><span class="w w2">rest </span><span class="w w3">for </span><span class="w w4">a </span><span class="w w5">mind </span><span class="w w6">that </span><em><span class="w w7 shim">won’t </span><span class="w w8 shim">switch </span><span class="w w9 shim">off.</span></em></h1>
               <p class="lead hd2" style="margin-top:26px">One-to-one tuning fork sessions, voice analysis and personalised sound journeys with Helen Sheppard: musician, sound therapist and author.</p>
               <div class="cta-row hd3">
-                <a class="btn glow" href="#book">Book your free consultation</a>
+                <a class="btn glow" href="#book">Request your free consultation</a>
                 <span class="micro">A gentle, no-pressure conversation</span>
               </div>
               <p class="micro hd3" style="margin-top:22px">Not ready yet? <a href="#freebook">Get my free book, <em>Seven Meditations for an Anxious Heart</em></a></p>
@@ -490,7 +490,7 @@
               <div class="step rv rv3"><span class="step-n">03</span><h3>Your session</h3><p>In Winchester or online. If it suits you, you’ll leave with sound files made just for you.</p></div>
             </div>
             <div class="center-cta rv">
-              <a class="btn glow" href="#book">Book your free consultation</a>
+              <a class="btn glow" href="#book">Request your free consultation</a>
               <span class="micro">Takes about 60 seconds</span>
             </div>
           </div>
@@ -617,7 +617,7 @@
             </div>
             <div class="free-band rv">
               <p>Not sure which is right for you? Start with a free consultation.</p>
-              <a class="btn" href="#book">Book your free consultation</a>
+              <a class="btn" href="#book">Request your free consultation</a>
             </div>
           </div>
         </section>
@@ -628,8 +628,8 @@
           <div class="wrap book-grid">
             <div class="stack rv">
               <span class="eyebrow">Let’s begin</span>
-              <h2 class="d2" style="margin-top:18px">Book your free consultation</h2>
-              <p class="lead" style="margin-top:20px">Answer four short questions, then choose a time that suits you.</p>
+              <h2 class="d2" style="margin-top:18px">Request your free consultation</h2>
+              <p class="lead" style="margin-top:20px">Answer four short questions and I’ll be in touch to arrange a time that suits you.</p>
               <div class="reass">
                 <div class="reass-i"><i class="dot"></i>No preparation needed</div>
                 <div class="reass-i"><i class="dot"></i>A gentle, no-pressure conversation</div>
@@ -669,30 +669,21 @@
 
               <sc-if value="{{ isS4 }}" hint-placeholder-val="{{ false }}">
                 <div class="stepbox">
-                  <h3 class="q">Lovely. Where should I send your confirmation?</h3>
+                  <h3 class="q">Lovely. Where can I reach you?</h3>
                   <div class="fields">
-                    <div><label class="flabel">First name</label><input class="finput" type="text" placeholder="e.g. Sarah" /></div>
-                    <div><label class="flabel">Email</label><input class="finput" type="email" placeholder="you@example.com" /></div>
-                    <div><label class="flabel">Anything you’d like me to know? <span class="micro">(optional)</span></label><textarea class="finput farea" placeholder="Health conditions, hearing, pregnancy, or anything else on your mind"></textarea></div>
+                    <div><label class="flabel">First name</label><input class="finput" type="text" name="name" autocomplete="given-name" placeholder="e.g. Sarah" value="{{ name }}" onInput="{{ onName }}" /></div>
+                    <div><label class="flabel">Email</label><input class="finput" type="email" name="email" autocomplete="email" placeholder="you@example.com" value="{{ email }}" onInput="{{ onEmail }}" /></div>
+                    <div><label class="flabel">Anything you’d like me to know? <span class="micro">(optional)</span></label><textarea class="finput farea" name="message" value="{{ notes }}" onInput="{{ onNotes }}" placeholder="Health conditions, hearing, pregnancy, or anything else on your mind"></textarea></div>
                   </div>
+                  <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><p class="micro" role="alert" style="margin-top:14px;color:#9b2c2c">{{ errorText }}</p></sc-if>
                 </div>
               </sc-if>
 
               <sc-if value="{{ isS5 }}" hint-placeholder-val="{{ false }}">
-                <div class="stepbox">
-                  <h3 class="q">Choose a time for your free consultation</h3>
-                  <div class="cal-head"><span>December 2026</span><span class="micro">UK time</span></div>
-                  <div class="cal"><sc-for list="{{ dayList }}" as="d" hint-placeholder-count="5"><div class="{{ d.cls }}" onClick="{{ d.onClick }}"><small>{{ d.dow }}</small><b>{{ d.n }}</b></div></sc-for></div>
-                  <div class="chips"><sc-for list="{{ timeList }}" as="t" hint-placeholder-count="5"><span class="{{ t.cls }}" onClick="{{ t.onClick }}">{{ t.label }}</span></sc-for></div>
-                  <p class="embed-note">↳ Live build: Helen’s Be.Journey booking page is embedded here (bejourney.app/embed/book/…), with the answers above passed into its intake form.</p>
-                </div>
-              </sc-if>
-
-              <sc-if value="{{ isS6 }}" hint-placeholder-val="{{ false }}">
                 <div class="done stepbox">
                   <span class="done-ic">✓</span>
-                  <h3 class="q" style="margin-top:0">You’re booked in.</h3>
-                  <p style="color:var(--muted)">A confirmation is on its way to your inbox. There’s nothing to prepare. Just find a quiet spot and I’ll speak to you at your chosen time.</p>
+                  <h3 class="q" style="margin-top:0">Thank you. I’ve got your details.</h3>
+                  <p style="color:var(--muted)">I’ll be in touch by email to arrange a time for your free consultation. There’s nothing to prepare.</p>
                   <button class="back" onClick="{{ restart }}">Start again</button>
                 </div>
               </sc-if>
@@ -721,7 +712,6 @@
               <details class="qa"><summary>I can’t meditate. Will it still work for me?<span class="plus">+</span></summary><p>You don’t need to meditate. The sound gives a busy mind something to rest on, so there’s nothing to try to do. Busy minds are very welcome.</p></details>
               <details class="qa"><summary>Is it safe if I have hearing issues, am pregnant or have a medical condition?<span class="plus">+</span></summary><p>Please mention it in the questionnaire or on our call. I’ll adapt the session, or tell you if it isn’t suitable, and I may suggest checking with your GP first.</p></details>
               <details class="qa"><summary>How much does it cost?<span class="plus">+</span></summary><p>A tuning fork session is £80, and a block of six is 10% off (£432). Voice Spectrum Analysis is £150, or £200 together with a tuning fork session. Personalised Sound Files are £150. Your first consultation is free.</p></details>
-              <details class="qa"><summary>What if I need to reschedule?<span class="plus">+</span></summary><p>You can reschedule from the link in your confirmation email. <span class="todo">[PLACEHOLDER: notice period / cancellation policy from Be.Journey]</span></p></details>
               <details class="qa"><summary>Is this a replacement for medical care?<span class="plus">+</span></summary><p>No. Sound therapy is a complementary practice for relaxation and wellbeing. It doesn’t replace advice or treatment from your GP or other healthcare professionals, and you should keep taking any prescribed treatment.</p></details>
             </div>
           </div>
@@ -735,7 +725,7 @@
             <h2 class="d2" style="margin-top:18px">Give yourself one hour where nothing is asked of you.</h2>
             <p class="lead">Start with a free, no-pressure conversation. If it isn’t right for you, I’ll tell you.</p>
             <div class="final-cta">
-              <a class="btn light glowL" href="#book">Book your free consultation</a>
+              <a class="btn light glowL" href="#book">Request your free consultation</a>
               <span class="micro">In person in Winchester · online wherever you are</span>
             </div>
             <div class="spec spec-sm" style="margin:56px auto 0;max-width:420px;justify-content:center">
@@ -762,14 +752,16 @@
           </div>
         </footer>
 
-        <div class="{{ mbarCls }}"><span>Free, no-pressure call</span><a class="btn light" href="#book">Book your consultation</a></div>
+        <div class="{{ mbarCls }}"><span>Free, no-pressure call</span><a class="btn light" href="#book">Request a consultation</a></div>
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props="{}">
+      // Where the consultation form is sent. Swap this for your own server endpoint when it exists.
+      const FORM_ENDPOINT = 'https://formsubmit.co/ajax/findyourvoiceandroar@gmail.com';
       class Component extends DCLogic {
         constructor(...args) {
           super(...args);
-          this.state = { step: 1, reasons: [], path: '', mode: '', day: 'Thu', time: '', playing: false, barOff: false };
+          this.state = { step: 1, reasons: [], path: '', mode: '', name: '', email: '', notes: '', sending: false, error: '', playing: false, barOff: false };
         }
         componentDidMount() {
           const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -816,6 +808,37 @@
           }
           return out;
         }
+        submit() {
+          const s = this.state;
+          if (s.sending) return;
+          const name = (s.name || '').trim();
+          const email = (s.email || '').trim();
+          if (!name) { this.setState({ error: 'Please add your first name.' }); return; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.setState({ error: 'Please check your email address.' }); return; }
+          this.setState({ sending: true, error: '' });
+          fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _subject: 'New free consultation request from ' + name,
+              _template: 'table',
+              _captcha: 'false',
+              _replyto: email,
+              _honey: '',
+              Name: name,
+              Email: email,
+              'What brought them here': (s.reasons || []).join(', ') || '(none ticked)',
+              'Closest path': s.path || '(not chosen)',
+              'In person or online': s.mode || '(not chosen)',
+              'Anything to know': (s.notes || '').trim() || '(nothing added)'
+            })
+          }).then((r) => r.json().catch(() => ({})).then((j) => {
+            if (r.ok && String(j.success) !== 'false') this.setState({ sending: false, step: 5 });
+            else throw new Error('send failed');
+          })).catch(() => {
+            this.setState({ sending: false, error: 'Sorry, that didn’t send. Please try again, or call 07478 994758.' });
+          });
+        }
         toggleReason(label) {
           const r = (this.state.reasons || []).slice();
           const i = r.indexOf(label);
@@ -837,10 +860,8 @@
             { t: 'Online', d: 'Video or audio call, wherever you are' },
             { t: 'Either is fine', d: 'We can decide together' }
           ].map((o) => ({ t: o.t, d: o.d, cls: s.mode === o.t ? 'opt on' : 'opt', onClick: () => this.setState({ mode: o.t }) }));
-          const dayList = [['Tue', '8'], ['Wed', '9'], ['Thu', '10'], ['Fri', '11'], ['Mon', '14']].map((d) => ({ dow: d[0], n: d[1], cls: s.day === d[0] ? 'day on' : 'day', onClick: () => this.setState({ day: d[0] }) }));
-          const timeList = ['9:30am', '11:00am', '1:30pm', '3:00pm', '5:30pm'].map((t) => ({ label: t, cls: s.time === t ? 'chip on' : 'chip', onClick: () => this.setState({ time: t }) }));
-          const segs = [1, 2, 3, 4, 5].map((i) => ({ cls: i <= step ? 'seg on' : 'seg' }));
-          const labels = { 1: 'Step 1 of 5 · about 60 seconds', 2: 'Step 2 of 5', 3: 'Step 3 of 5', 4: 'Step 4 of 5 · nearly there', 5: 'Step 5 of 5 · pick a time', 6: 'All done' };
+          const segs = [1, 2, 3, 4].map((i) => ({ cls: i <= step ? 'seg on' : 'seg' }));
+          const labels = { 1: 'Step 1 of 4 · about 60 seconds', 2: 'Step 2 of 4', 3: 'Step 3 of 4', 4: 'Step 4 of 4 · nearly there', 5: 'All done' };
           return {
             barsSm: this.bars(60, 0.4),
             barsMd: this.bars(48, 1.3),
@@ -850,15 +871,20 @@
             playerCls: s.playing ? 'spec spec-md playing' : 'spec spec-md',
             togglePlay: () => this.setState({ playing: !s.playing }),
             mbarCls: s.barOff ? 'mbar off' : 'mbar',
-            reasonList, pathList, modeList, dayList, timeList, segs,
+            reasonList, pathList, modeList, segs,
             stepLabel: labels[step],
-            isS1: step === 1, isS2: step === 2, isS3: step === 3, isS4: step === 4, isS5: step === 5, isS6: step === 6,
-            showFoot: step < 6,
+            isS1: step === 1, isS2: step === 2, isS3: step === 3, isS4: step === 4, isS5: step === 5,
+            name: s.name || '', email: s.email || '', notes: s.notes || '',
+            onName: (e) => this.setState({ name: e.target.value }),
+            onEmail: (e) => this.setState({ email: e.target.value }),
+            onNotes: (e) => this.setState({ notes: e.target.value }),
+            hasError: !!s.error, errorText: s.error || '',
+            showFoot: step < 5,
             canBack: step > 1, noBack: step === 1,
-            nextLabel: step === 4 ? 'See available times' : (step === 5 ? 'Confirm my free consultation' : 'Continue'),
-            next: () => this.setState({ step: Math.min(6, step + 1) }),
+            nextLabel: step === 4 ? (s.sending ? 'Sending…' : 'Send my request') : 'Continue',
+            next: () => (step === 4 ? this.submit() : this.setState({ step: step + 1 })),
             back: () => this.setState({ step: Math.max(1, step - 1) }),
-            restart: () => this.setState({ step: 1, reasons: [], path: '', mode: '', time: '' })
+            restart: () => this.setState({ step: 1, reasons: [], path: '', mode: '', name: '', email: '', notes: '', error: '' })
           };
         }
       }
