@@ -8,7 +8,9 @@ soundmedicinehub.com {
 
 	# never serve the repo internals or server code
 	@private path /.git/* /server/*
-	respond @private 404
+	handle @private {
+		respond 404
+	}
 
 	handle /api/* {
 		reverse_proxy 127.0.0.1:8787
