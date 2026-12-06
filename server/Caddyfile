@@ -1,0 +1,23 @@
+www.soundmedicinehub.com {
+	redir https://soundmedicinehub.com{uri} permanent
+}
+
+soundmedicinehub.com {
+	root * /var/www/soundmedicinehub
+	encode zstd gzip
+
+	# never serve the repo internals or server code
+	@private path /.git/* /server/*
+	respond @private 404
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+	handle {
+		file_server
+	}
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}

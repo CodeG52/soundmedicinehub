@@ -755,8 +755,8 @@
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props="{}">
-      // Where the consultation form is sent. Swap this for your own server endpoint when it exists.
-      const FORM_ENDPOINT = 'https://formsubmit.co/ajax/findyourvoiceandroar@gmail.com';
+      // The consultation form posts to our own server (server/enquiry.py), which saves it and emails Helen.
+      const FORM_ENDPOINT = '/api/enquiry';
       class Component extends DCLogic {
         constructor(...args) {
           super(...args);
@@ -815,14 +815,13 @@
           if (!name) { this.setState({ error: 'Please add your first name.' }); return; }
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.setState({ error: 'Please check your email address.' }); return; }
           this.setState({ sending: true, error: '' });
+          const ctl = new AbortController();
+          const to = setTimeout(() => ctl.abort(), 20000);
           fetch(FORM_ENDPOINT, {
+            signal: ctl.signal,
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
-              _subject: 'New free consultation request from ' + name,
-              _template: 'table',
-              _captcha: 'false',
-              _replyto: email,
               _honey: '',
               Name: name,
               Email: email,
@@ -832,9 +831,11 @@
               'Anything to know': (s.notes || '').trim() || '(nothing added)'
             })
           }).then((r) => r.json().catch(() => ({})).then((j) => {
-            if (r.ok && String(j.success) !== 'false') this.setState({ sending: false, step: 5 });
+            clearTimeout(to);
+            if (r.ok && j.ok === true) this.setState({ sending: false, step: 5 });
             else throw new Error('send failed');
           })).catch(() => {
+            clearTimeout(to);
             this.setState({ sending: false, error: 'Sorry, that didn’t send. Please try again, or call 07478 994758.' });
           });
         }
