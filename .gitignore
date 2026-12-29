@@ -1,0 +1,8 @@
+# secrets — never commit
+.env
+*.env
+server/.env
+!server/*.service
+
+# local noise
+.DS_Store
