@@ -1,50 +1,63 @@
 #!/usr/bin/env python3
-"""Receives the consultation form, saves it to disk, then emails it.
+"""Receives the consultation form, saves it to disk, then emails it via Resend.
 
 Every enquiry is written to DATA_DIR/pending first, so nothing is lost if email is
 down or not set up yet. A background loop emails pending enquiries and moves them
 to DATA_DIR/sent. Configure email in /etc/soundmedicinehub.env (see README.md).
 """
-import json, os, re, smtplib, ssl, threading, time, uuid
-from email.message import EmailMessage
+import html, json, os, re, threading, time, urllib.error, urllib.request, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DATA = os.environ.get("DATA_DIR", "/var/lib/soundmedicinehub")
 PENDING, SENT = os.path.join(DATA, "pending"), os.path.join(DATA, "sent")
 TO = os.environ.get("MAIL_TO", "findyourvoiceandroar@gmail.com")
-HOST, PORT = os.environ.get("SMTP_HOST", ""), int(os.environ.get("SMTP_PORT", "465"))
-USER, PASS = os.environ.get("SMTP_USER", ""), os.environ.get("SMTP_PASS", "")
-FROM = os.environ.get("MAIL_FROM", USER)
+FROM = os.environ.get("MAIL_FROM", "Sound Medicine Hub <onboarding@resend.dev>")
+KEY = os.environ.get("RESEND_API_KEY", "")
+API = "https://api.resend.com/emails"
 LISTEN = ("127.0.0.1", int(os.environ.get("PORT", "8787")))
 EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 hits, lock = {}, threading.Lock()
 
 def log(*a): print(*a, flush=True)
 def clean(v, n=2000): return re.sub(r"[\x00-\x08\x0b-\x1f]", "", str(v)).strip()[:n]
-def configured(): return bool(HOST and USER and PASS and FROM)
+def configured(): return bool(KEY)
 
-def send(path):
-    with open(path) as f: d = json.load(f)
+def send(path, rid):
+    with open(path) as fh: d = json.load(fh)
     f = d["fields"]
-    m = EmailMessage()
-    m["Subject"] = "New free consultation request from " + clean(f.get("Name", ""), 80).replace("\n", " ")
-    m["From"], m["To"], m["Reply-To"] = FROM, TO, f.get("Email", FROM)
-    m.set_content("\n\n".join(f"{k}:\n{v}" for k, v in f.items()) + f"\n\nReceived {d['received']}")
-    if PORT == 465:
-        with smtplib.SMTP_SSL(HOST, PORT, context=ssl.create_default_context(), timeout=30) as s:
-            s.login(USER, PASS); s.send_message(m)
-    else:
-        with smtplib.SMTP(HOST, PORT, timeout=30) as s:
-            s.starttls(context=ssl.create_default_context()); s.login(USER, PASS); s.send_message(m)
+    name = clean(f.get("Name", ""), 80).replace("\n", " ")
+    rows = list(f.items()) + [("Received", d.get("received", ""))]
+    text = "\n\n".join(f"{k}:\n{v}" for k, v in rows)
+    body = "".join(
+        f"<p style='margin:0 0 14px'><strong>{html.escape(str(k))}</strong><br>"
+        f"{html.escape(str(v)).replace(chr(10), '<br>')}</p>" for k, v in rows)
+    payload = {
+        "from": FROM,
+        "to": [a.strip() for a in TO.split(",") if a.strip()],
+        "subject": "New free consultation request from " + (name or "the website"),
+        "text": text,
+        "html": "<div style='font:15px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#222'>"
+                "<h2 style='margin:0 0 18px;font-size:18px'>New free consultation request</h2>"
+                + body + "</div>",
+    }
+    if EMAIL_RE.match(f.get("Email", "")): payload["reply_to"] = f["Email"]
+    req = urllib.request.Request(
+        API, data=json.dumps(payload).encode(), method="POST",
+        headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json",
+                 "Idempotency-Key": rid})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r: r.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Resend {e.code}: {e.read()[:400].decode('utf-8', 'replace')}") from None
 
 def flush_pending():
     if not configured(): return
-    for name in sorted(os.listdir(PENDING)):
-        p = os.path.join(PENDING, name)
+    for rid in sorted(os.listdir(PENDING)):
+        p = os.path.join(PENDING, rid)
         try:
-            send(p); os.replace(p, os.path.join(SENT, name)); log("emailed", name)
+            send(p, rid); os.replace(p, os.path.join(SENT, rid)); log("emailed", rid)
         except Exception as e:
-            log("email failed", name, repr(e)); return
+            log("email failed", rid, repr(e)); return
 
 def loop():
     while True:
@@ -76,8 +89,8 @@ class H(BaseHTTPRequestHandler):
             return self.reply(400, {"ok": False, "error": "Name and a valid email are required"})
         rid = time.strftime("%Y%m%d-%H%M%S-", time.gmtime()) + uuid.uuid4().hex[:6] + ".json"
         tmp = os.path.join(DATA, rid + ".tmp")
-        with open(tmp, "w") as f:
-            json.dump({"received": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()), "ip": ip, "fields": fields}, f, indent=1)
+        with open(tmp, "w") as fh:
+            json.dump({"received": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()), "ip": ip, "fields": fields}, fh, indent=1)
         os.replace(tmp, os.path.join(PENDING, rid))
         log("saved", rid)
         threading.Thread(target=flush_pending, daemon=True).start()
