@@ -14,6 +14,9 @@ TO = os.environ.get("MAIL_TO", "findyourvoiceandroar@gmail.com")
 FROM = os.environ.get("MAIL_FROM", "Sound Medicine Hub <onboarding@resend.dev>")
 KEY = os.environ.get("RESEND_API_KEY", "")
 API = "https://api.resend.com/emails"
+# Cloudflare fronts api.resend.com and 403s the default "Python-urllib/x.y"
+# User-Agent with error 1010, so send an explicit one.
+UA = "soundmedicinehub-enquiry/1.0"
 LISTEN = ("127.0.0.1", int(os.environ.get("PORT", "8787")))
 EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 hits, lock = {}, threading.Lock()
@@ -44,7 +47,7 @@ def send(path, rid):
     req = urllib.request.Request(
         API, data=json.dumps(payload).encode(), method="POST",
         headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json",
-                 "Idempotency-Key": rid})
+                 "Idempotency-Key": rid, "User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=30) as r: r.read()
     except urllib.error.HTTPError as e:
