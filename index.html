@@ -547,7 +547,9 @@
               </div>
               <div class="bookcap rv rv4">
                 <span><b>Prefer it in your inbox?</b> I’ll send you <em>Seven Meditations</em> with a short welcome note.</span>
-                <div class="inrow"><input class="input" type="email" placeholder="Your email address" /><button class="btn sm">Send me the book</button></div>
+                <sc-if value="{{ bkOpen }}" hint-placeholder-val="{{ true }}"><div class="inrow"><input class="input" type="email" name="bookEmail" autocomplete="email" placeholder="Your email address" value="{{ bkEmail }}" onInput="{{ onBkEmail }}" /><button class="btn sm" onClick="{{ submitBook }}">{{ bkLabel }}</button></div></sc-if>
+                <sc-if value="{{ bkDone }}" hint-placeholder-val="{{ false }}"><p class="micro" style="margin-top:4px">Thank you — I’ll email the book to you shortly.</p></sc-if>
+                <sc-if value="{{ bkHasError }}" hint-placeholder-val="{{ false }}"><p class="micro" role="alert" style="margin-top:8px;color:#9b2c2c">{{ bkError }}</p></sc-if>
               </div>
             </div>
           </div>
@@ -649,6 +651,7 @@
                   <div class="fields">
                     <div><label class="flabel">First name</label><input class="finput" type="text" name="name" autocomplete="given-name" placeholder="e.g. Sarah" value="{{ name }}" onInput="{{ onName }}" /></div>
                     <div><label class="flabel">Email</label><input class="finput" type="email" name="email" autocomplete="email" placeholder="you@example.com" value="{{ email }}" onInput="{{ onEmail }}" /></div>
+                    <div><label class="flabel">Phone <span class="micro">(optional — if you’d rather I call)</span></label><input class="finput" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="07… " value="{{ phone }}" onInput="{{ onPhone }}" /></div>
                     <div><label class="flabel">Anything you’d like me to know? <span class="micro">(optional)</span></label><textarea class="finput farea" name="message" value="{{ notes }}" onInput="{{ onNotes }}" placeholder="Health conditions, hearing, pregnancy, or anything else on your mind"></textarea></div>
                   </div>
                   <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><p class="micro" role="alert" style="margin-top:14px;color:#9b2c2c">{{ errorText }}</p></sc-if>
@@ -737,7 +740,8 @@
       class Component extends DCLogic {
         constructor(...args) {
           super(...args);
-          this.state = { step: 1, reasons: [], path: '', mode: '', name: '', email: '', notes: '', sending: false, error: '', barOff: false };
+          this.state = { step: 1, reasons: [], path: '', mode: '', name: '', email: '', phone: '', notes: '', sending: false, error: '', barOff: false,
+            bkEmail: '', bkSending: false, bkDone: false, bkError: '' };
         }
         componentDidMount() {
           const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -802,6 +806,7 @@
               _honey: '',
               Name: name,
               Email: email,
+              Phone: (s.phone || '').trim() || '(not given)',
               'What brought them here': (s.reasons || []).join(', ') || '(none ticked)',
               'Closest path': s.path || '(not chosen)',
               'In person or online': s.mode || '(not chosen)',
@@ -814,6 +819,33 @@
           })).catch(() => {
             clearTimeout(to);
             this.setState({ sending: false, error: 'Sorry, that didn’t send. Please try again, or call 07478 994758.' });
+          });
+        }
+        submitBook() {
+          const s = this.state;
+          if (s.bkSending) return;
+          const email = (s.bkEmail || '').trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.setState({ bkError: 'Please check your email address.' }); return; }
+          this.setState({ bkSending: true, bkError: '' });
+          const ctl = new AbortController();
+          const to = setTimeout(() => ctl.abort(), 20000);
+          fetch(FORM_ENDPOINT, {
+            signal: ctl.signal,
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _honey: '',
+              'Request type': 'free book request',
+              Name: email,
+              Email: email
+            })
+          }).then((r) => r.json().catch(() => ({})).then((j) => {
+            clearTimeout(to);
+            if (r.ok && j.ok === true) this.setState({ bkSending: false, bkDone: true });
+            else throw new Error('send failed');
+          })).catch(() => {
+            clearTimeout(to);
+            this.setState({ bkSending: false, bkError: 'Sorry, that didn\u2019t send. You can read it free at the link above.' });
           });
         }
         toggleReason(label) {
@@ -846,9 +878,18 @@
             reasonList, pathList, modeList, segs,
             stepLabel: labels[step],
             isS1: step === 1, isS2: step === 2, isS3: step === 3, isS4: step === 4, isS5: step === 5,
-            name: s.name || '', email: s.email || '', notes: s.notes || '',
+            name: s.name || '', email: s.email || '', phone: s.phone || '', notes: s.notes || '',
             onName: (e) => this.setState({ name: e.target.value }),
             onEmail: (e) => this.setState({ email: e.target.value }),
+            onPhone: (e) => this.setState({ phone: e.target.value }),
+            bkEmail: s.bkEmail || '',
+            bkOpen: !s.bkDone,
+            bkDone: !!s.bkDone,
+            bkHasError: !!s.bkError,
+            bkError: s.bkError || '',
+            bkLabel: s.bkSending ? 'Sending…' : 'Send me the book',
+            onBkEmail: (e) => this.setState({ bkEmail: e.target.value, bkError: '' }),
+            submitBook: () => this.submitBook(),
             onNotes: (e) => this.setState({ notes: e.target.value }),
             hasError: !!s.error, errorText: s.error || '',
             showFoot: step < 5,

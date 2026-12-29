@@ -29,7 +29,8 @@ def send(path, rid):
     with open(path) as fh: d = json.load(fh)
     f = d["fields"]
     name = clean(f.get("Name", ""), 80).replace("\n", " ")
-    rows = list(f.items()) + [("Received", d.get("received", ""))]
+    kind = clean(f.get("Request type", ""), 40) or "free consultation request"
+    rows = [(k, v) for k, v in f.items() if k != "Request type"] + [("Received", d.get("received", ""))]
     text = "\n\n".join(f"{k}:\n{v}" for k, v in rows)
     body = "".join(
         f"<p style='margin:0 0 14px'><strong>{html.escape(str(k))}</strong><br>"
@@ -37,10 +38,10 @@ def send(path, rid):
     payload = {
         "from": FROM,
         "to": [a.strip() for a in TO.split(",") if a.strip()],
-        "subject": "New free consultation request from " + (name or "the website"),
+        "subject": "New " + kind + " from " + (name or "the website"),
         "text": text,
         "html": "<div style='font:15px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#222'>"
-                "<h2 style='margin:0 0 18px;font-size:18px'>New free consultation request</h2>"
+                "<h2 style='margin:0 0 18px;font-size:18px'>New " + html.escape(kind) + "</h2>"
                 + body + "</div>",
     }
     if EMAIL_RE.match(f.get("Email", "")): payload["reply_to"] = f["Email"]
