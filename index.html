@@ -54,9 +54,8 @@
           .img-med{background-image:url(assets/book-meditations.jpg)}
           .spec{display:flex;align-items:center;gap:3px}
           .spec .b{display:block;width:2px;border-radius:2px;background:var(--gold);transform-origin:center;flex:none}
-          .spec-sm{height:24px;overflow:hidden}.spec-md{height:46px;flex:1;min-width:0;overflow:hidden}.spec-lg{height:150px;gap:5px;overflow:hidden}
+          .spec-sm{height:24px;overflow:hidden}.spec-lg{height:150px;gap:5px;overflow:hidden}
           .spec-lg .b{width:4px;background:var(--gold-l)}
-          .spec-md .b{width:3px;background:var(--gold-l)}
           .bh1{height:10%}.bh2{height:20%}.bh3{height:30%}.bh4{height:40%}.bh5{height:50%}.bh6{height:60%}.bh7{height:70%}.bh8{height:80%}.bh9{height:90%}.bh10{height:100%}
           .blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0}
           .blob.b1{width:560px;height:560px;left:-160px;top:-120px;background:radial-gradient(circle,rgba(200,180,225,.55),rgba(200,180,225,0) 70%)}
@@ -93,9 +92,7 @@
           .bk-trees{background-color:#1F6E6C}
           .bk-med{background-color:#9C8ACB}
           .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:88px;align-items:start}
-          .li{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);font-size:18.5px;line-height:1.5}
-          .li:first-child{border-top:1px solid var(--line)}
-          .li-n{font-family:var(--serif);color:var(--gold-d);font-size:21px;min-width:28px;line-height:1.3}
+          .li{font-size:19px;line-height:1.6;padding-bottom:26px;max-width:40em}
           .aside{background:var(--bg2);border-radius:22px;padding:30px;margin-top:36px;display:flex;gap:26px;align-items:center}
           .aside p{font-family:var(--serif);font-size:23px;line-height:1.3;font-style:italic;color:var(--plum)}
           .orb-wrap{position:relative;width:112px;height:112px;flex:none;display:grid;place-items:center}
@@ -129,14 +126,7 @@
           .dark .lead{color:#D6CCDD}
           .feel-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:80px;align-items:center}
           .feel-copy{font-family:var(--serif);font-size:25px;line-height:1.45;color:#F1EAF4;margin-top:28px}
-          .player{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px 22px;display:flex;align-items:center;gap:18px;margin-top:36px}
-          .play{width:52px;height:52px;border-radius:50%;background:var(--gold-l);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;border:0;gap:5px;transition:transform .3s var(--ease)}
           .play:hover{transform:scale(1.08)}
-          .tri{width:0;height:0;border-left:15px solid var(--deep);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
-          .pz{width:4px;height:16px;background:var(--deep);border-radius:1px}
-          .player-meta{display:flex;flex-direction:column;min-width:130px}
-          .player-meta b{color:#fff;font-weight:600;font-size:15px}
-          .player-meta span{font-size:13px;color:#BFB2C8}
           .facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
           .fact{padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:15px;color:#D6CCDD}
           .fact b{display:block;color:#fff;font-weight:600;margin-bottom:2px}
@@ -285,7 +275,6 @@
             .hd4{opacity:0;animation:rise 1.1s var(--ease) 1.6s forwards}
             .hd5{opacity:0;animation:rise 1.4s var(--ease) .4s forwards}
             .spec .b{animation:wave 2.8s ease-in-out infinite}
-            .playing .b{animation-duration:.85s}
             .k0{animation-delay:0s}.k1{animation-delay:-.23s}.k2{animation-delay:-.46s}.k3{animation-delay:-.7s}.k4{animation-delay:-.93s}.k5{animation-delay:-1.16s}.k6{animation-delay:-1.4s}.k7{animation-delay:-1.63s}.k8{animation-delay:-1.86s}.k9{animation-delay:-2.1s}.k10{animation-delay:-2.33s}.k11{animation-delay:-2.56s}
             .ring{animation:ringout 7.5s ease-out infinite}
             .ring.r2{animation-delay:2.5s}.ring.r3{animation-delay:5s}
@@ -322,8 +311,6 @@
             .nav-in{height:64px}
             .formcard{padding:28px 22px}
             .q{font-size:27px}
-            .player{flex-wrap:wrap}
-            .player .spec-md{flex-basis:100%;height:38px}
             .aside{flex-direction:column;align-items:flex-start}
             .ex{padding:22px}
             .free-band{border-radius:20px;padding:22px}
@@ -369,7 +356,7 @@
               <p class="lead hd2" style="margin-top:26px">One-to-one tuning fork sessions, voice analysis and personalised sound journeys with Helen Sheppard: musician, sound therapist and author.</p>
               <div class="cta-row hd3">
                 <a class="btn glow" href="#book">Request your free consultation</a>
-                <span class="micro">A gentle, no-pressure conversation</span>
+                <span class="micro">Free, and there’s no obligation</span>
               </div>
               <p class="micro hd3" style="margin-top:22px">Not ready yet? <a href="#freebook">Get my free book, <em>Seven Meditations for an Anxious Heart</em></a></p>
               <div class="spec spec-sm hd4" style="margin-top:44px;max-width:380px">
@@ -418,12 +405,12 @@
               </div>
             </div>
             <div class="stack">
-              <div class="li rv rv1"><span class="li-n">i.</span><span>You’ve been running on empty for longer than you’d like to admit.</span></div>
-              <div class="li rv rv2"><span class="li-n">ii.</span><span>Your body is tired, but your mind won’t stop.</span></div>
-              <div class="li rv rv3"><span class="li-n">iii.</span><span>You’ve tried talking it through, the apps and the breathing exercises, and you want something you can actually <em>feel</em>.</span></div>
-              <div class="li rv rv1"><span class="li-n">iv.</span><span>You feel a little disconnected from yourself, or from your own voice.</span></div>
-              <div class="li rv rv2"><span class="li-n">v.</span><span>You’d love one hour where nothing is asked of you.</span></div>
-              <div class="li rv rv3"><span class="li-n">vi.</span><span>You’re curious, maybe a bit sceptical, and you’d like to experience it for yourself.</span></div>
+              <div class="li rv rv1"><span>You’ve been running on empty for longer than you’d like to admit.</span></div>
+              <div class="li rv rv2"><span>Your body is tired, but your mind won’t stop.</span></div>
+              <div class="li rv rv3"><span>You’ve tried talking it through, the apps and the breathing exercises, and you want something you can actually <em>feel</em>.</span></div>
+              <div class="li rv rv1"><span>You feel a little disconnected from yourself, or from your own voice.</span></div>
+              <div class="li rv rv2"><span>You want to feel properly rested, not just less busy.</span></div>
+              <div class="li rv rv3"><span>You’re curious, maybe a bit sceptical, and you’d like to experience it for yourself.</span></div>
             </div>
           </div>
         </section>
@@ -433,7 +420,7 @@
           <div class="wrap">
             <div class="stack rv" style="max-width:720px">
               <span class="eyebrow">Two ways to begin</span>
-              <h2 class="d2" style="margin-top:18px">Come back to rest, or come to know your voice.</h2>
+              <h2 class="d2" style="margin-top:18px">Two kinds of session, and you can combine them.</h2>
             </div>
             <div class="cards2">
               <article class="pcard rv rv1">
@@ -441,7 +428,7 @@
                 <div class="pcard-body">
                   <span class="tag">Rest &amp; rebalance</span>
                   <h3 class="d3">Tuning Fork Therapy &amp; Personalised Sound Files</h3>
-                  <p style="color:var(--muted)">You lie comfortably, fully clothed, while I work with precision-calibrated tuning forks around you, finishing with a gentle reflexology release. It’s a deeply immersive session, designed to help you release, rebalance and realign.</p>
+                  <p style="color:var(--muted)">You lie comfortably, fully clothed, while I work with precision-calibrated tuning forks around you, finishing with a gentle reflexology release. It’s an immersive session, and most people are very still by the end of it.</p>
                   <p style="color:var(--muted)">To carry the feeling home, I can record your own affirmations with calibrated music: day and night sound journeys made only for you.</p>
                   <div class="inc">
                     <div class="inc-row"><span>Tuning fork session</span><b>£80</b></div>
@@ -461,7 +448,7 @@
                   <span class="tag">Discover your voice</span>
                   <h3 class="d3">Voice Spectrum Analysis</h3>
                   <p style="color:var(--muted)">You read a short passage aloud. Specialist software maps the frequencies in your voice, and I walk you through what it shows: patterns in your energy, your emotions and the way you express yourself.</p>
-                  <p style="color:var(--muted)">It’s a fascinating, practical insight into you, and the starting point for sound files tuned to your own voice.</p>
+                  <p style="color:var(--muted)">It’s a practical insight into how you use your voice, and the starting point for sound files tuned to it.</p>
                   <div class="inc">
                     <div class="inc-row"><span>Analysis + consultation · in person or online</span><b>£150</b></div>
                     <div class="inc-row"><span>With a tuning fork session · save £30</span><b>£200</b></div>
@@ -470,7 +457,7 @@
               </article>
             </div>
             <div class="small-card rv">
-              <span>Looking for singing lessons or voice coaching? That lives at my other home, School of Singers.</span>
+              <span>Looking for singing lessons or voice coaching? That’s over at School of Singers.</span>
               <a href="https://schoolofsingers.com">Visit schoolofsingers.com →</a>
             </div>
           </div>
@@ -481,12 +468,12 @@
           <div class="wrap">
             <div class="stack rv" style="max-width:720px">
               <span class="eyebrow">How it works</span>
-              <h2 class="d2" style="margin-top:18px">Three simple steps. No pressure at any of them.</h2>
+              <h2 class="d2" style="margin-top:18px">Three steps, and the first one is free.</h2>
             </div>
             <div class="steps">
-              <div class="step rv rv1"><span class="step-n">01</span><h3>Tell me a little about you</h3><p>Four quick questions. It takes about a minute.</p></div>
-              <div class="step rv rv2"><span class="step-n">02</span><h3>Your free consultation</h3><p>We talk about what’s going on and how you’d like to feel. I’ll recommend a session, or tell you honestly if this isn’t right for you.</p></div>
-              <div class="step rv rv3"><span class="step-n">03</span><h3>Your session</h3><p>In Winchester or online. If it suits you, you’ll leave with sound files made just for you.</p></div>
+              <div class="step rv rv1"><span class="step-n">01</span><h3>Tell me a little about you</h3><p>Four quick questions about what brought you here.</p></div>
+              <div class="step rv rv2"><span class="step-n">02</span><h3>Your free consultation</h3><p>We talk about what’s going on and how you’d like to feel. I’ll recommend a session, or point you elsewhere if that suits you better.</p></div>
+              <div class="step rv rv3"><span class="step-n">03</span><h3>Your session</h3><p>In Winchester or online. If it suits you, you’ll leave with sound files of your own.</p></div>
             </div>
             <div class="center-cta rv">
               <a class="btn glow" href="#book">Request your free consultation</a>
@@ -500,18 +487,8 @@
           <div class="wrap feel-grid">
             <div class="stack rv">
               <span class="eyebrow">What a session feels like</span>
-              <h2 class="d2" style="margin-top:18px">There’s nothing to do, and nothing to get wrong.</h2>
+              <h2 class="d2" style="margin-top:18px">You don’t have to do anything.</h2>
               <p class="feel-copy">You lie down under a warm blanket. I strike the first fork and hold it near you. You hear it, and you feel it: a soft hum that settles into the body. Many people find their breathing slows and softens. Some feel warmth or tingling; some drift somewhere between waking and sleep.</p>
-              <div class="player">
-                <button class="play" onClick="{{ togglePlay }}" aria-label="Play sample">
-                  <sc-if value="{{ notPlaying }}" hint-placeholder-val="{{ true }}"><span class="tri"></span></sc-if>
-                  <sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}"><span class="pz"></span><span class="pz"></span></sc-if>
-                </button>
-                <div class="player-meta"><b>Listen: tuning fork sample</b><span>2 min · headphones recommended</span></div>
-                <div class="{{ playerCls }}">
-                  <sc-for list="{{ barsMd }}" as="b" hint-placeholder-count="48"><i class="{{ b.cls }}"></i></sc-for>
-                </div>
-              </div>
               <div class="facts">
                 <div class="fact"><b>In person</b>Winchester Lido, Hyde Church Lane, Winchester SO23 7DZ</div>
                 <div class="fact"><b>Online</b>By video or audio call, wherever you are</div>
@@ -557,7 +534,7 @@
                 <p>Since the late 1990s I’ve studied that connection: how speaking and singing change our inner state, and how sound can be used with intention. Along the way I earned a first-class degree in music performance in a single year, published research on sound, and wrote two books.</p>
                 <p>Today I bring it all together in one-to-one sessions: tuning forks, voice analysis, and sound made just for you.</p>
               </div>
-              <p class="pull rv rv2">“I work at the meeting point of music, voice, frequency and the human experience.”</p>
+              <p class="pull rv rv2">“I work where music, voice and frequency meet.”</p>
               <div class="bookshelf rv rv3" id="freebook">
                 <div class="bk">
                   <a class="ph book lg bk-trees" href="https://www.amazon.co.uk/Its-Time-Wake-up-Trees/dp/B0BYQVMPNN" target="_blank" aria-label="It's Time to Wake Up the Trees on Amazon"><span class="ph-img img-trees"></span></a>
@@ -580,21 +557,21 @@
         <section class="sec" data-screen-label="Pricing">
           <div class="wrap">
             <div class="stack rv" style="max-width:720px">
-              <span class="eyebrow">Sessions &amp; investment</span>
+              <span class="eyebrow">Sessions &amp; prices</span>
               <h2 class="d2" style="margin-top:18px">Clear prices. Your first conversation is free.</h2>
             </div>
             <div class="prices">
               <div class="pc rv rv1">
                 <h3>Tuning Fork Therapy</h3>
                 <div class="amt">£80<small>/ session</small></div>
-                <p class="pc-desc">A deeply restful one-to-one session with calibrated tuning forks and a gentle reflexology release.</p>
+                <p class="pc-desc">A restful one-to-one session with calibrated tuning forks, finishing with a reflexology release.</p>
                 <div class="pc-meta"><span>In person · Winchester</span></div>
               </div>
               <div class="pc feat rv rv2">
                 <span class="pill">Save £30</span>
                 <h3>Voice Analysis + Tuning Forks</h3>
                 <div class="amt">£200</div>
-                <p class="pc-desc">The full experience: discover what your voice reveals, then rest deeply in a tuning fork session.</p>
+                <p class="pc-desc">Discover what your voice reveals, then rest in a tuning fork session.</p>
                 <div class="pc-meta"><span>Both sessions together</span><span>£230 if booked separately</span></div>
               </div>
               <div class="pc rv rv3">
@@ -631,7 +608,7 @@
               <p class="lead" style="margin-top:20px">Answer four short questions and I’ll be in touch to arrange a time that suits you.</p>
               <div class="reass">
                 <div class="reass-i"><i class="dot"></i>No preparation needed</div>
-                <div class="reass-i"><i class="dot"></i>A gentle, no-pressure conversation</div>
+                <div class="reass-i"><i class="dot"></i>A conversation, not a sales call</div>
                 <div class="reass-i"><i class="dot"></i>If it isn’t right for you, I’ll tell you</div>
               </div>
               <div class="helen-mini">
@@ -703,12 +680,12 @@
           <div class="wrap">
             <div class="stack rv" style="align-items:center;text-align:center">
               <span class="eyebrow">Questions</span>
-              <h2 class="d2" style="margin-top:18px">Good questions to ask</h2>
+              <h2 class="d2" style="margin-top:18px">Common questions</h2>
             </div>
             <div class="faq rv rv1">
               <details class="qa" open=""><summary>What does a session feel like?<span class="plus">+</span></summary><p>For most people, deeply restful. You’ll hear the forks and feel their vibration as a soft hum. Some notice warmth or tingling; many drift into a quiet, dreamy state. You stay fully clothed and comfortable throughout.</p></details>
               <details class="qa"><summary>Does it work online?<span class="plus">+</span></summary><p>Yes. Online sessions use sound, voice and guided listening through your headphones, and many clients enjoy them from the comfort of home. Voice Spectrum Analysis can be done online too.</p></details>
-              <details class="qa"><summary>I can’t meditate. Will it still work for me?<span class="plus">+</span></summary><p>You don’t need to meditate. The sound gives a busy mind something to rest on, so there’s nothing to try to do. Busy minds are very welcome.</p></details>
+              <details class="qa"><summary>I can’t meditate. Will it still work for me?<span class="plus">+</span></summary><p>You don’t need to meditate. The sound gives a busy mind something to rest on, so there’s nothing to try to do.</p></details>
               <details class="qa"><summary>Is it safe if I have hearing issues, am pregnant or have a medical condition?<span class="plus">+</span></summary><p>Please mention it in the questionnaire or on our call. I’ll adapt the session, or tell you if it isn’t suitable, and I may suggest checking with your GP first.</p></details>
               <details class="qa"><summary>How much does it cost?<span class="plus">+</span></summary><p>A tuning fork session is £80, and a block of six is 10% off (£432). Voice Spectrum Analysis is £150, or £200 together with a tuning fork session. Personalised Sound Files are £150. Your first consultation is free.</p></details>
               <details class="qa"><summary>Is this a replacement for medical care?<span class="plus">+</span></summary><p>No. Sound therapy is a complementary practice for relaxation and wellbeing. It doesn’t replace advice or treatment from your GP or other healthcare professionals, and you should keep taking any prescribed treatment.</p></details>
@@ -722,7 +699,7 @@
           <div class="wrap rv">
             <span class="eyebrow" style="color:var(--gold-l)">Your first step</span>
             <h2 class="d2" style="margin-top:18px">Give yourself one hour where nothing is asked of you.</h2>
-            <p class="lead">Start with a free, no-pressure conversation. If it isn’t right for you, I’ll tell you.</p>
+            <p class="lead">Start with a free conversation. If it isn’t right for you, I’ll say so.</p>
             <div class="final-cta">
               <a class="btn light glowL" href="#book">Request your free consultation</a>
               <span class="micro">In person in Winchester · online wherever you are</span>
@@ -738,7 +715,7 @@
             <div class="foot-grid">
               <div class="stack g12">
                 <span class="brand"><span class="brand-name">Helen Sheppard</span><span class="brand-sub" style="color:var(--gold-l)">SOUND MEDICINE</span></span>
-                <p style="max-width:22em">Voice · Sound · Frequency · Transformation</p>
+                <p style="max-width:22em">Sound therapy and voice work in Winchester, and online.</p>
               </div>
               <div class="stack g12"><h4>Visit</h4><span>The Winchester Lido Sports Association<br />Hyde Church Lane, off Worthy Lane<br />Winchester SO23 7DZ</span></div>
               <div class="stack g12"><h4>Contact</h4><a href="mailto:helen@soundmedicinehub.com">helen@soundmedicinehub.com</a><a href="tel:+447478994758">+44 7478 994758</a><a href="https://schoolofsingers.com">Singing lessons: schoolofsingers.com</a></div>
@@ -751,7 +728,7 @@
           </div>
         </footer>
 
-        <div class="{{ mbarCls }}"><span>Free, no-pressure call</span><a class="btn light" href="#book">Request a consultation</a></div>
+        <div class="{{ mbarCls }}"><span>Free first conversation</span><a class="btn light" href="#book">Request a consultation</a></div>
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props="{}">
@@ -760,7 +737,7 @@
       class Component extends DCLogic {
         constructor(...args) {
           super(...args);
-          this.state = { step: 1, reasons: [], path: '', mode: '', name: '', email: '', notes: '', sending: false, error: '', playing: false, barOff: false };
+          this.state = { step: 1, reasons: [], path: '', mode: '', name: '', email: '', notes: '', sending: false, error: '', barOff: false };
         }
         componentDidMount() {
           const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -864,12 +841,7 @@
           const labels = { 1: 'Step 1 of 4 · about 60 seconds', 2: 'Step 2 of 4', 3: 'Step 3 of 4', 4: 'Step 4 of 4 · nearly there', 5: 'All done' };
           return {
             barsSm: this.bars(60, 0.4),
-            barsMd: this.bars(48, 1.3),
             barsLg: this.bars(64, 2.1),
-            playing: !!s.playing,
-            notPlaying: !s.playing,
-            playerCls: s.playing ? 'spec spec-md playing' : 'spec spec-md',
-            togglePlay: () => this.setState({ playing: !s.playing }),
             mbarCls: s.barOff ? 'mbar off' : 'mbar',
             reasonList, pathList, modeList, segs,
             stepLabel: labels[step],
