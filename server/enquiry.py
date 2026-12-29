@@ -5,11 +5,14 @@ Every enquiry is written to DATA_DIR/pending first, so nothing is lost if email 
 down or not set up yet. A background loop emails pending enquiries and moves them
 to DATA_DIR/sent. Configure email in /etc/soundmedicinehub.env (see README.md).
 """
-import html, json, os, re, threading, time, urllib.error, urllib.request, uuid
+import hashlib, html, json, os, re, secrets, threading, time, urllib.error, urllib.request, uuid
+from urllib.parse import urlsplit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DATA = os.environ.get("DATA_DIR", "/var/lib/soundmedicinehub")
 PENDING, SENT = os.path.join(DATA, "pending"), os.path.join(DATA, "sent")
+EVENTS = os.path.join(DATA, "events")
+EVENT_KINDS = {"view", "reached_form", "form_start", "form_submit", "book_submit"}
 TO = os.environ.get("MAIL_TO", "findyourvoiceandroar@gmail.com")
 FROM = os.environ.get("MAIL_FROM", "Sound Medicine Hub <onboarding@resend.dev>")
 KEY = os.environ.get("RESEND_API_KEY", "")
@@ -24,6 +27,41 @@ hits, lock = {}, threading.Lock()
 def log(*a): print(*a, flush=True)
 def clean(v, n=2000): return re.sub(r"[\x00-\x08\x0b-\x1f]", "", str(v)).strip()[:n]
 def configured(): return bool(KEY)
+
+def salt():
+    """A persistent random secret, so visitor ids cannot be reversed to an IP."""
+    f = os.path.join(DATA, ".analytics_salt")
+    try:
+        return open(f).read().strip()
+    except Exception:
+        v = secrets.token_hex(32)
+        try:
+            fd = os.open(f, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            with os.fdopen(fd, "w") as fh: fh.write(v)
+        except FileExistsError:
+            return open(f).read().strip()
+        return v
+
+def visitor(ip, ua, day):
+    """Cookieless, non-reversible, and rotates daily: no persistent tracking."""
+    return hashlib.sha256((salt() + day + ip + ua).encode()).hexdigest()[:12]
+
+def record(ip, ua, body):
+    kind = clean(body.get("t", ""), 20)
+    if kind not in EVENT_KINDS: return
+    day = time.strftime("%Y-%m-%d", time.gmtime())
+    ref = clean(body.get("r", ""), 300)
+    try:
+        host = urlsplit(ref).hostname or ""
+    except Exception:
+        host = ""
+    if host.endswith("soundmedicinehub.com"): host = ""      # our own pages are not referrers
+    row = {"ts": time.strftime("%H:%M:%S", time.gmtime()), "v": visitor(ip, ua, day),
+           "t": kind, "p": clean(body.get("p", "/"), 120), "r": host}
+    os.makedirs(EVENTS, exist_ok=True)
+    with lock:
+        with open(os.path.join(EVENTS, day + ".jsonl"), "a") as fh:
+            fh.write(json.dumps(row) + "\n")
 
 def send(path, rid):
     with open(path) as fh: d = json.load(fh)
@@ -73,9 +111,19 @@ class H(BaseHTTPRequestHandler):
         self.send_response(code); self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
     def do_POST(self):
-        if self.path != "/api/enquiry": return self.reply(404, {"ok": False})
+        if self.path not in ("/api/enquiry", "/api/ev"): return self.reply(404, {"ok": False})
         ip = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
         now = time.time()
+        if self.path == "/api/ev":
+            try:
+                n = int(self.headers.get("Content-Length", "0"))
+                if n <= 0 or n > 2000: raise ValueError
+                body = json.loads(self.rfile.read(n))
+                assert isinstance(body, dict)
+                record(ip, self.headers.get("User-Agent", "")[:300], body)
+            except Exception:
+                pass
+            return self.reply(200, {"ok": True})
         with lock:
             recent = [t for t in hits.get(ip, []) if now - t < 600]
             if len(recent) >= 5: return self.reply(429, {"ok": False, "error": "Too many requests"})
@@ -102,7 +150,7 @@ class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
 if __name__ == "__main__":
-    os.makedirs(PENDING, exist_ok=True); os.makedirs(SENT, exist_ok=True)
+    os.makedirs(PENDING, exist_ok=True); os.makedirs(SENT, exist_ok=True); os.makedirs(EVENTS, exist_ok=True)
     log("listening", LISTEN, "email configured:", configured())
     threading.Thread(target=loop, daemon=True).start()
     ThreadingHTTPServer(LISTEN, H).serve_forever()

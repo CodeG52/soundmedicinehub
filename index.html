@@ -517,6 +517,10 @@
               <div class="tsm rv rv1"><p>“I felt comfortable and held, listened to and supported.”</p><span>Eleanor Spencer</span></div>
               <div class="tsm rv rv2"><p>“Helen’s unwavering presence has been vital in helping me navigate motherhood amidst adversity.”</p><span>Trine Ann Semlov</span></div>
             </div>
+            <div class="free-band rv">
+              <p>If that sounds like something you need, the first conversation is free.</p>
+              <a class="btn" href="#book">Request your free consultation</a>
+            </div>
           </div>
         </section>
 
@@ -737,6 +741,16 @@
     <script type="text/x-dc" data-dc-script data-props="{}">
       // The consultation form posts to our own server (server/enquiry.py), which saves it and emails Helen.
       const FORM_ENDPOINT = '/api/enquiry';
+      // First-party, cookieless analytics. No third party, no cross-site tracking,
+      // so no cookie banner is needed. See server/enquiry.py (/api/ev).
+      const ev = (t) => {
+        try {
+          const b = JSON.stringify({ t, p: location.pathname, r: document.referrer || '' });
+          if (navigator.sendBeacon) navigator.sendBeacon('/api/ev', new Blob([b], { type: 'application/json' }));
+          else fetch('/api/ev', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: b, keepalive: true });
+        } catch (e) {}
+      };
+      ev('view');
       class Component extends DCLogic {
         constructor(...args) {
           super(...args);
@@ -748,7 +762,10 @@
           if (typeof IntersectionObserver !== 'undefined') {
             const seen = new Set();
             this._io = new IntersectionObserver((entries) => {
-              entries.forEach((e) => { if (e.isIntersecting) seen.add(e.target.id); else seen.delete(e.target.id); });
+              entries.forEach((e) => {
+                if (e.isIntersecting) { seen.add(e.target.id); if (e.target.id === 'book' && !this._sawBook) { this._sawBook = true; ev('reached_form'); } }
+                else seen.delete(e.target.id);
+              });
               const off = seen.size > 0;
               if (off !== this.state.barOff) this.setState({ barOff: off });
             }, { threshold: 0 });
@@ -814,7 +831,7 @@
             })
           }).then((r) => r.json().catch(() => ({})).then((j) => {
             clearTimeout(to);
-            if (r.ok && j.ok === true) this.setState({ sending: false, step: 5 });
+            if (r.ok && j.ok === true) { ev('form_submit'); this.setState({ sending: false, step: 5 }); }
             else throw new Error('send failed');
           })).catch(() => {
             clearTimeout(to);
@@ -841,12 +858,15 @@
             })
           }).then((r) => r.json().catch(() => ({})).then((j) => {
             clearTimeout(to);
-            if (r.ok && j.ok === true) this.setState({ bkSending: false, bkDone: true });
+            if (r.ok && j.ok === true) { ev('book_submit'); this.setState({ bkSending: false, bkDone: true }); }
             else throw new Error('send failed');
           })).catch(() => {
             clearTimeout(to);
             this.setState({ bkSending: false, bkError: 'Sorry, that didn\u2019t send. You can read it free at the link above.' });
           });
+        }
+        markStart() {
+          if (!this._started) { this._started = true; ev('form_start'); }
         }
         toggleReason(label) {
           const r = (this.state.reasons || []).slice();
@@ -895,9 +915,9 @@
             showFoot: step < 5,
             canBack: step > 1, noBack: step === 1,
             nextLabel: step === 4 ? (s.sending ? 'Sending…' : 'Send my request') : 'Continue',
-            next: () => (step === 4 ? this.submit() : this.setState({ step: step + 1 })),
+            next: () => { if (step === 4) return this.submit(); this.markStart(); this.setState({ step: step + 1 }); },
             back: () => this.setState({ step: Math.max(1, step - 1) }),
-            restart: () => this.setState({ step: 1, reasons: [], path: '', mode: '', name: '', email: '', notes: '', error: '' })
+            restart: () => this.setState({ step: 1, reasons: [], path: '', mode: '', name: '', email: '', phone: '', notes: '', error: '' })
           };
         }
       }
